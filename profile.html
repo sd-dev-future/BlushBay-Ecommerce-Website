@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Profile - BlushBay</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="blushbay.css" />
+  </head>
+  <body>
+    <header>
+      <input type="checkbox" id="toggler" />
+      <label for="toggler" class="fas fa-bars"></label>
+      <a href="blushbay.html" class="logo">BlushBay<span>.</span></a>
+
+      <nav class="navbar">
+        <a href="blushbay.html#home">Home</a>
+        <a href="blushbay.html#about">About</a>
+        <a href="blushbay.html#products">Products</a>
+        <a href="blushbay.html#review">Reviews</a>
+        <a href="blushbay.html#privacy">Privacy</a>
+        <a href="blushbay.html#terms">Terms</a>
+        <a href="register.html" class="guest-link">Register</a>
+        <a href="login.html" class="guest-link">Login</a>
+      </nav>
+
+      <div class="icons">
+        <a href="cart.html" class="fas fa-shopping-cart" title="Cart"></a>
+        <a href="profile.html" class="fas fa-user" title="Profile"></a>
+      </div>
+    </header>
+
+    <section class="page-wrap profile-page-wrap">
+      <div class="simple-card profile-card">
+        <h1>My Profile</h1>
+
+        <div class="profile-details">
+          <p><strong>Name:</strong> <span id="pname">Loading...</span></p>
+          <p><strong>Email:</strong> <span id="pemail"></span></p>
+          <p><strong>Phone:</strong> <span id="pphone"></span></p>
+          <p><strong>Member since:</strong> <span id="pdate"></span></p>
+        </div>
+
+        <button class="btn" onclick="logout()">Logout</button>
+      </div>
+
+      <div class="simple-card orders-card">
+        <h1>Purchase History & Order Tracking</h1>
+        <p class="section-note">
+          You can view your previous orders and current order status here.
+        </p>
+
+        <div class="table-wrap profile-order-table-wrap">
+          <table class="admin-table profile-order-table">
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Purchased Items</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Date</th>
+              </tr>
+            </thead>
+            <tbody id="orderHistoryBody">
+              <tr>
+                <td colspan="5">Loading orders...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <script src="app.js"></script>
+    <script>
+      async function loadProfile() {
+        const result = await apiGet("api/profile.php");
+
+        if (!result.success) {
+          alert(result.message);
+          location.href = "login.html";
+          return;
+        }
+
+        pname.textContent = result.user.name;
+        pemail.textContent = result.user.email;
+        pphone.textContent = result.user.phone;
+        pdate.textContent = result.user.created_at;
+      }
+
+      async function loadOrderHistory() {
+        const result = await apiGet("api/order_history.php");
+        const tableBody = document.getElementById("orderHistoryBody");
+
+        if (!result.success) {
+          tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="5">Unable to load order history.</td>
+                    </tr>
+                `;
+          return;
+        }
+
+        if (result.orders.length === 0) {
+          tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="5">No orders placed yet.</td>
+                    </tr>
+                `;
+          return;
+        }
+
+        tableBody.innerHTML = result.orders
+          .map(
+            (order) => `
+                <tr>
+                    <td>#${order.id}</td>
+                    <td>${order.items}</td>
+                    <td><strong>Rs. ${order.total}</strong></td>
+                    <td>
+                        <span class="status-pill ${order.status_class}">${order.status}</span>
+                    </td>
+                    <td>${order.date}</td>
+                </tr>
+            `,
+          )
+          .join("");
+      }
+
+      loadProfile();
+      loadOrderHistory();
+    </script>
+  </body>
+</html>

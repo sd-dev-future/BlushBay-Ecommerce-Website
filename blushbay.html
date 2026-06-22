@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BlushBay</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="blushbay.css" />
+  </head>
+  <body>
+    <header>
+      <input type="checkbox" id="toggler" />
+      <label for="toggler" class="fas fa-bars"></label>
+      <a href="blushbay.html" class="logo">BlushBay<span>.</span></a>
+      <nav class="navbar">
+        <a href="blushbay.html#home">Home</a>
+        <a href="blushbay.html#about">About</a>
+        <a href="blushbay.html#products">Products</a>
+        <a href="blushbay.html#review">Reviews</a>
+        <a href="blushbay.html#privacy">Privacy & Policy</a>
+        <a href="blushbay.html#terms">Terms & Conditions</a>
+        <a href="register.html" class="guest-link">Register</a>
+        <a href="login.html" class="guest-link">Login</a>
+      </nav>
+      <div class="icons">
+        <a href="cart.html" class="fas fa-shopping-cart" title="Cart"></a>
+        <a href="profile.html" class="fas fa-user" title="Profile"></a>
+      </div>
+    </header>
+    <section class="home" id="home">
+      <div class="content">
+        <h3>BlushBay</h3>
+        <span>Where beauty meets convenience!</span>
+        <p>
+          Discover a world where beauty meets confidence. Our collection is
+          designed to enhance your natural glow and celebrate every shade, every
+          style, and every story.
+        </p>
+      </div>
+    </section>
+    <section class="about" id="about">
+      <h1 class="heading"><span>About</span> us</h1>
+      <div class="row">
+        <div class="video-container">
+          <img src="images/aboutImage.jpg">
+        </div>
+        <div class="content">
+          <h3>Why choose us?</h3>
+          <p>
+            BlushBay is more than an online beauty store — it’s your personal
+            guide to flawless self-expression. We carefully curate high-quality
+            makeup and skincare products, helping you choose the perfect shades
+            and formulas for your unique style.
+          </p>
+        </div>
+      </div>
+    </section>
+    <section class="icons-container">
+      <div class="icons">
+        <img src="images/fd.jpg" alt="" />
+        <div class="info">
+          <h3>Free delivery</h3>
+          <span>on all orders</span>
+        </div>
+      </div>
+      <div class="icons">
+        <img src="images/mr.jpg" alt="" />
+        <div class="info">
+          <h3>10 days returns</h3>
+          <span>money back guarantee</span>
+        </div>
+      </div>
+      <div class="icons">
+        <img src="images/gift.jpg" alt="" />
+        <div class="info">
+          <h3>Offer & gifts</h3>
+          <span>For frequent customers</span>
+        </div>
+      </div>
+      <div class="icons">
+        <img src="images/cod.jpg" alt="" />
+        <div class="info">
+          <h3>Convenient payment</h3>
+          <span>Cash on delivery</span>
+        </div>
+      </div>
+    </section>
+    <section class="products" id="products">
+      <h1 class="heading">Our <span>products</span></h1>
+      <div class="box-container">
+        <div class="box">
+          <span class="discount">-20%</span>
+          <div class="image">
+            <a href="lipstick2.html"
+              ><img src="images/lipstick2.png" alt="Ruby Matte Lipstick"
+            /></a>
+            <div class="icons">
+              <button type="button" onclick="addToCart('lipstick2', 1)">
+                add to cart
+              </button>
+            </div>
+          </div>
+          <div class="content">
+            <h3>Ruby Matte Lipstick</h3>
+            <p>Shade: Ruby Red No. 22</p>
+            <div class="price">Rs.1200.00 <span>Rs.1500.00</span></div>
+          </div>
+        </div>
+        <div class="box">
+          <span class="discount">-8%</span>
+          <div class="image">
+            <a href="lipstick1.html"
+              ><img src="images/lipstick1.jpg" alt="Rose Pink Matte Lipstick"
+            /></a>
+            <div class="icons">
+              <button type="button" onclick="addToCart('lipstick1', 1)">
+                add to cart
+              </button>
+            </div>
+          </div>
+          <div class="content">
+            <h3>Rose Pink Matte Lipstick</h3>
+            <p>Shade: Rose pink No. 10</p>
+            <div class="price">Rs.2300.00 <span>Rs.2500.00</span></div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="image">
+            <a href="lipstick3.html"
+              ><img
+                src="images/lipstick3.png"
+                alt="Cinnamon Red Matte Lipstick"
+            /></a>
+            <div class="icons">
+              <button type="button" onclick="addToCart('lipstick3', 1)">
+                add to cart
+              </button>
+            </div>
+          </div>
+          <div class="content">
+            <h3>Cinnamon Red Matte Lipstick</h3>
+            <p>Shade: Cinnamon red No. 15</p>
+            <div class="price">Rs.2500.00</div>
+          </div>
+        </div>
+        <div class="box">
+          <span class="discount">-3%</span>
+          <div class="image">
+            <a href="Eyeshadow.html"
+              ><img src="images/Eyeshadow.png" alt="Eyeshadow Palette"
+            /></a>
+            <div class="icons">
+              <button type="button" onclick="addToCart('eyeshadow', 1)">
+                add to cart
+              </button>
+            </div>
+          </div>
+          <div class="content">
+            <h3>Eyeshadow Palette</h3>
+            <div class="price">Rs.950.00 <span>Rs.980.00</span></div>
+          </div>
+        </div>
+        <div class="box">
+          <span class="discount">-3%</span>
+          <div class="image">
+            <a href="blush.html"
+              ><img src="images/blush.png" alt="Blush Compact"
+            /></a>
+            <div class="icons">
+              <button type="button" onclick="addToCart('blush', 1)">
+                add to cart
+              </button>
+            </div>
+          </div>
+          <div class="content">
+            <h3>Blush Compact</h3>
+            <div class="price">Rs.1500.00 <span>Rs.1550.00</span></div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="image">
+            <a href="bronze.html"
+              ><img src="images/bronze.jpg" alt="Bronzer"
+            /></a>
+            <div class="icons">
+              <button type="button" onclick="addToCart('bronze', 1)">
+                add to cart
+              </button>
+            </div>
+          </div>
+          <div class="content">
+            <h3>Bronzer</h3>
+            <div class="price">Rs.2800.00</div>
+          </div>
+        </div>
+        <div class="box">
+          <span class="discount">-11%</span>
+          <div class="image">
+            <a href="foundationCream.html"
+              ><img src="images/foundationCream.png" alt="Foundation Cream"
+            /></a>
+            <div class="icons">
+              <button type="button" onclick="addToCart('foundationCream', 1)">
+                add to cart
+              </button>
+            </div>
+          </div>
+          <div class="content">
+            <h3>Foundation Cream</h3>
+            <p>Shade: Light/Medium</p>
+            <div class="price">Rs.1700.00 <span>Rs.1900.00</span></div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="image">
+            <a href="cocoaFoundation.html"
+              ><img
+                src="images/cocoaFoundation.png"
+                alt="Foundation Cream - Cocoa"
+            /></a>
+            <div class="icons">
+              <button type="button" onclick="addToCart('cocoaFoundation', 1)">
+                add to cart
+              </button>
+            </div>
+          </div>
+          <div class="content">
+            <h3>Foundation Cream - Cocoa</h3>
+            <p>Shade: Dark/Tan</p>
+            <div class="price">Rs.2100.00</div>
+          </div>
+        </div>
+        <div class="box">
+          <span class="discount">-2%</span>
+          <div class="image">
+            <a href="eyeliner.html"
+              ><img src="images/eyelinerNew.jpg" alt="Liquid Eyeliner"
+            /></a>
+            <div class="icons">
+              <button type="button" onclick="addToCart('eyeliner', 1)">
+                add to cart
+              </button>
+            </div>
+          </div>
+          <div class="content">
+            <h3>Liquid Eyeliner</h3>
+            <div class="price">Rs.780.00 <span>Rs.800.00</span></div>
+          </div>
+        </div>
+        <div class="box">
+          <span class="discount">-5%</span>
+          <div class="image">
+            <a href="lipliner.html"
+              ><img src="images/lipliner.jpg" alt="Lipliner"
+            /></a>
+            <div class="icons">
+              <button type="button" onclick="addToCart('lipliner', 1)">
+                add to cart
+              </button>
+            </div>
+          </div>
+          <div class="content">
+            <h3>Lipliner</h3>
+            <div class="price">Rs.380.00 <span>Rs.400.00</span></div>
+          </div>
+        </div>
+        <div class="box">
+          <span class="discount">-5%</span>
+          <div class="image">
+            <a href="highlighter.html"
+              ><img src="images/highlighter.jpg" alt="Highlighter"
+            /></a>
+            <div class="icons">
+              <button type="button" onclick="addToCart('highlighter', 1)">
+                add to cart
+              </button>
+            </div>
+          </div>
+          <div class="content">
+            <h3>Highlighter</h3>
+            <div class="price">Rs.1900.00 <span>Rs.2000.00</span></div>
+          </div>
+        </div>
+        <div class="box">
+          <span class="discount">-11%</span>
+          <div class="image">
+            <a href="kajal.html"
+              ><img src="images/kajal.jpg" alt="Kajal Waterproof"
+            /></a>
+            <div class="icons">
+              <button type="button" onclick="addToCart('kajal', 1)">
+                add to cart
+              </button>
+            </div>
+          </div>
+          <div class="content">
+            <h3>Kajal Waterproof</h3>
+            <div class="price">Rs.800.00 <span>Rs.900.00</span></div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="image">
+            <a href="mascara.html"
+              ><img src="images/mascaraNew.png" alt="Volume Mascara"
+            /></a>
+            <div class="icons">
+              <button type="button" onclick="addToCart('mascara', 1)">
+                add to cart
+              </button>
+            </div>
+          </div>
+          <div class="content">
+            <h3>Volume Mascara</h3>
+            <div class="price">Rs.950.00</div>
+          </div>
+        </div>
+        <div class="box">
+          <span class="discount">-4%</span>
+          <div class="image">
+            <a href="concealer.html"
+              ><img src="images/concealer.jpg" alt="Liquid Concealer"
+            /></a>
+            <div class="icons">
+              <button type="button" onclick="addToCart('concealer', 1)">
+                add to cart
+              </button>
+            </div>
+          </div>
+          <div class="content">
+            <h3>Liquid Concealer</h3>
+            <div class="price">Rs.1900.00 <span>Rs.1980.00</span></div>
+          </div>
+        </div>
+        <div class="box">
+          <span class="discount">-5%</span>
+          <div class="image">
+            <a href="lipgloss.html"
+              ><img src="images/lipgloss.jpg" alt="Lip Gloss"
+            /></a>
+            <div class="icons">
+              <button type="button" onclick="addToCart('lipgloss', 1)">
+                add to cart
+              </button>
+            </div>
+          </div>
+          <div class="content">
+            <h3>Lip Gloss</h3>
+            <div class="price">Rs.950.00 <span>Rs.1000.00</span></div>
+          </div>
+        </div>
+        <div class="box">
+          <span class="discount">-7%</span>
+          <div class="image">
+            <a href="primer.html"
+              ><img src="images/primer.jpg" alt="Makeup Primer"
+            /></a>
+            <div class="icons">
+              <button type="button" onclick="addToCart('primer', 1)">
+                add to cart
+              </button>
+            </div>
+          </div>
+          <div class="content">
+            <h3>Makeup Primer</h3>
+            <div class="price">Rs.2600.00 <span>Rs.2800.00</span></div>
+          </div>
+        </div>
+        <div class="box">
+          <span class="discount">-10%</span>
+          <div class="image">
+            <a href="lipPlump.html"
+              ><img src="images/lipPlump.jpg" alt="Lip Plumper"
+            /></a>
+            <div class="icons">
+              <button type="button" onclick="addToCart('lipPlump', 1)">
+                add to cart
+              </button>
+            </div>
+          </div>
+          <div class="content">
+            <h3>Lip Plumper</h3>
+            <div class="price">Rs.1800.00 <span>Rs.2000.00</span></div>
+          </div>
+        </div>
+        <div class="box">
+          <span class="discount">-9%</span>
+          <div class="image">
+            <a href="liptint.html"
+              ><img src="images/liptint.jpg" alt="Cherry Lip Tint"
+            /></a>
+            <div class="icons">
+              <button type="button" onclick="addToCart('liptint', 1)">
+                add to cart
+              </button>
+            </div>
+          </div>
+          <div class="content">
+            <h3>Cherry Lip Tint</h3>
+            <div class="price">Rs.500.00 <span>Rs.550.00</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="review" id="review">
+      <h1 class="heading">Customer's <span>review</span></h1>
+      <div class="box-container">
+        <div class="box">
+          <div class="stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i
+            ><i class="fas fa-star"></i><i class="fas fa-star"></i
+            ><i class="fas fa-star"></i>
+          </div>
+          <p>
+            I bought the BlushBay highlighter last week, and I’m obsessed! It
+            gives such a natural glow. Shipping was super fast too.
+          </p>
+          <div class="user">
+            <img src="images/customer1.jpg" alt="" />
+            <div class="user-info">
+              <h3>Emily Watson</h3>
+              <span>Happy customer</span>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i
+            ><i class="fas fa-star"></i><i class="fas fa-star"></i
+            ><i class="fas fa-star"></i>
+          </div>
+          <p>
+            I’m seriously impressed with this eyeliner! The tip is super
+            precise, dries quickly, and stays put all day.
+          </p>
+          <div class="user">
+            <img src="images/customer3.jpg" alt="" />
+            <div class="user-info">
+              <h3>Riya Carolin</h3>
+              <span>Happy customer</span>
+            </div>
+          </div>
+        </div>
+        <div class="box">
+          <div class="stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i
+            ><i class="fas fa-star"></i><i class="fas fa-star"></i
+            ><i class="fas fa-star"></i>
+          </div>
+          <p>
+            This mascara is a game-changer! My lashes look long and full without
+            clumping or feeling heavy.
+          </p>
+          <div class="user">
+            <img src="images/customer2.jpg" alt="" />
+            <div class="user-info">
+              <h3>Tyla Hernard</h3>
+              <span>Happy customer</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="policy-section" id="privacy">
+      <h1 class="heading"><span>Privacy</span> Policy</h1>
+      <div class="policy-box">
+        <p>
+          BlushBay protects customer details such as name, email, phone number,
+          login details, cart items, and order information.
+        </p>
+        <p>
+          Customer information is used only for account management, shopping
+          cart, order processing, purchase history, and communication about
+          BlushBay services.
+        </p>
+        <p>
+          We do not display customer passwords. Passwords are stored securely in
+          the database using hashing.
+        </p>
+      </div>
+    </section>
+
+    <section class="policy-section" id="terms">
+      <h1 class="heading"><span>Terms</span> & Conditions</h1>
+      <div class="policy-box">
+        <p>
+          Customers must register with accurate details before purchasing
+          products from BlushBay.
+        </p>
+        <p>
+          Products added to the cart can be viewed, removed, and ordered after
+          login. Once the order is placed, it will be stored as a purchase order
+          in the system.
+        </p>
+        <p>
+          Returns are accepted within 10 days according to the BlushBay return
+          policy. Product availability and prices may be managed by the
+          webmaster/admin panel.
+        </p>
+      </div>
+    </section>
+    <section class="footer">
+      <div class="box-container">
+        <div class="box">
+          <h3>Quick links</h3>
+          <a href="blushbay.html#home">Home</a
+          ><a href="blushbay.html#about">About</a
+          ><a href="blushbay.html#products">Products</a
+          ><a href="blushbay.html#review">Reviews</a>
+        </div>
+        <div class="box">
+          <h3>Extra links</h3>
+          <a href="profile.html">My account</a><a href="cart.html">My cart</a
+          ><a href="blushbay.html#privacy">Privacy Policy</a
+          ><a href="blushbay.html#terms">Terms & Conditions</a>
+        </div>
+        <div class="box">
+          <h3>Locations</h3>
+          <a href="#">Sri Lanka</a><a href="#">India</a><a href="#">USA</a
+          ><a href="#">France</a>
+        </div>
+        <div class="box">
+          <h3>Contact information</h3>
+          <a href="#">+94777237865</a><a href="#">blushbay@gmail.com</a
+          ><a href="#">Colombo, Sri Lanka</a>
+        </div>
+      </div>
+      <div class="credit">
+        created by <span>MS web designers</span> | all rights reserved
+      </div>
+    </section>
+    <script src="app.js"></script>
+  </body>
+</html>

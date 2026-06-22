@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Liquid Eyeliner</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="blushbay.css" />
+  </head>
+  <body>
+    <header>
+      <input type="checkbox" id="toggler" />
+      <label for="toggler" class="fas fa-bars"></label>
+      <a href="blushbay.html" class="logo">BlushBay<span>.</span></a>
+      <nav class="navbar">
+        <a href="blushbay.html#home">Home</a>
+        <a href="blushbay.html#about">About</a>
+        <a href="blushbay.html#products">Products</a>
+        <a href="blushbay.html#review">Reviews</a>
+        <a href="blushbay.html#privacy">Privacy</a>
+        <a href="blushbay.html#terms">Terms</a>
+        <a href="register.html" class="guest-link">Register</a>
+        <a href="login.html" class="guest-link">Login</a>
+      </nav>
+      <div class="icons">
+        <a href="cart.html" class="fas fa-shopping-cart" title="Cart"></a>
+        <a href="profile.html" class="fas fa-user" title="Profile"></a>
+      </div>
+    </header>
+    <section class="product-page">
+      <img src="images/eyelinerNew.jpg" alt="Liquid Eyeliner" />
+      <div class="details">
+        <h1>Liquid Eyeliner</h1>
+        <p>
+          A precision liquid eyeliner that glides smoothly for sharp, defined
+          lines. Smudge-proof and long-lasting, even in heat.
+        </p>
+        <h3>Ingredients</h3>
+        <p>Carbon Black, Beeswax, Film-Forming Agents, Vitamin B5</p>
+        <div class="price">Rs.780.00</div>
+        <div class="product-actions">
+          <input
+            id="qty"
+            class="qty-input"
+            type="number"
+            min="1"
+            value="1"
+          /><button
+            class="cart-btn"
+            onclick="
+              addToCart('eyeliner', document.getElementById('qty').value)
+            "
+          >
+            Add to Cart</button
+          ><a href="blushbay.html#products" class="back-btn secondary-btn"
+            >← Back to Products</a
+          >
+        </div>
+      </div>
+    </section>
+    <script src="app.js"></script>
+  </body>
+</html>

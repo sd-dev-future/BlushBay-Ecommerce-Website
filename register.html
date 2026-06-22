@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register - BlushBay</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="blushbay.css" />
+  </head>
+  <body>
+    <header>
+      <input type="checkbox" id="toggler" />
+      <label for="toggler" class="fas fa-bars"></label>
+      <a href="blushbay.html" class="logo">BlushBay<span>.</span></a>
+      <nav class="navbar">
+        <a href="blushbay.html#home">Home</a>
+        <a href="blushbay.html#about">About</a>
+        <a href="blushbay.html#products">Products</a>
+        <a href="blushbay.html#review">Reviews</a>
+        <a href="blushbay.html#privacy">Privacy</a>
+        <a href="blushbay.html#terms">Terms</a>
+        <a href="register.html" class="guest-link">Register</a>
+        <a href="login.html" class="guest-link">Login</a>
+      </nav>
+      <div class="icons">
+        <a href="cart.html" class="fas fa-shopping-cart" title="Cart"></a>
+        <a href="profile.html" class="fas fa-user" title="Profile"></a>
+      </div>
+    </header>
+    <section class="form-page">
+      <form class="form-box" id="registerForm">
+        <h2>Register</h2>
+        <input
+          type="text"
+          id="name"
+          placeholder="Enter full name"
+          required
+        /><input
+          type="email"
+          id="email"
+          placeholder="Enter email"
+          required
+        /><input
+          type="password"
+          id="password"
+          placeholder="Create password"
+          minlength="6"
+          required
+        /><input
+          type="password"
+          id="confirmPassword"
+          placeholder="Confirm password"
+          minlength="6"
+          required
+        /><input
+          type="tel"
+          id="phone"
+          placeholder="Enter phone number"
+          required
+        /><button class="btn" type="submit">Register</button>
+        <p class="message" id="registerMsg"></p>
+        <p>Already have an account? <a href="login.html">Login</a></p>
+      </form>
+    </section>
+    <script src="app.js"></script>
+    <script>
+      document
+        .getElementById("registerForm")
+        .addEventListener("submit", async function (e) {
+          e.preventDefault();
+
+          const nameValue = document.getElementById("name").value.trim();
+          const emailValue = document.getElementById("email").value.trim();
+          const passwordValue = document.getElementById("password").value;
+          const confirmPasswordValue =
+            document.getElementById("confirmPassword").value;
+          const phoneValue = document.getElementById("phone").value.trim();
+
+          if (passwordValue !== confirmPasswordValue) {
+            setMessage("registerMsg", "Passwords do not match", false);
+            return;
+          }
+
+          const r = await apiPost("api/register.php", {
+            name: nameValue,
+            email: emailValue,
+            password: passwordValue,
+            phone: phoneValue,
+          });
+
+          setMessage("registerMsg", r.message, r.success);
+          if (r.success) setTimeout(() => (location.href = "login.html"), 800);
+        });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cart - BlushBay</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="blushbay.css" />
+  </head>
+  <body>
+    <header>
+      <input type="checkbox" id="toggler" />
+      <label for="toggler" class="fas fa-bars"></label>
+      <a href="blushbay.html" class="logo">BlushBay<span>.</span></a>
+      <nav class="navbar">
+        <a href="blushbay.html#home">Home</a>
+        <a href="blushbay.html#about">About</a>
+        <a href="blushbay.html#products">Products</a>
+        <a href="blushbay.html#review">Reviews</a>
+        <a href="blushbay.html#privacy">Privacy</a>
+        <a href="blushbay.html#terms">Terms</a>
+        <a href="register.html" class="guest-link">Register</a>
+        <a href="login.html" class="guest-link">Login</a>
+      </nav>
+      <div class="icons">
+        <a href="cart.html" class="fas fa-shopping-cart" title="Cart"></a>
+        <a href="profile.html" class="fas fa-user" title="Profile"></a>
+      </div>
+    </header>
+    <section class="page-wrap">
+      <div class="simple-card">
+        <h1>Your Cart 🛒</h1>
+        <div id="cartList">Loading...</div>
+        <div class="cart-total" id="cartTotal"></div>
+        <button class="pay-btn" id="checkoutBtn" style="display: none">
+          Place Order
+        </button>
+        <p class="message" id="cartMsg"></p>
+      </div>
+    </section>
+    <script src="app.js"></script>
+    
+    <script>
+      async function loadCart() {
+        const r = await apiGet("api/cart_view.php");
+        if (!r.success) {
+          cartList.innerHTML =
+            "<p>" +
+            r.message +
+            '</p><a class="btn" href="login.html">Login</a>';
+          return;
+        }
+        if (!r.items.length) {
+          cartList.innerHTML = "<p>Your cart is empty.</p>";
+          cartTotal.textContent = "";
+          checkoutBtn.style.display = "none";
+          return;
+        }
+        cartList.innerHTML = r.items
+          .map(
+            (item) => `
+              <div class="cart-item">
+                <img src="${item.image}" alt="${item.name}" />
+
+                <div>
+                  <h3>${item.name}</h3>
+                  <p>Quantity: ${item.quantity}</p>
+                  <p class="price">Rs. ${item.subtotal}</p>
+                </div>
+
+                <button class="btn secondary-btn" onclick="removeItem(${item.id})">
+                  Remove
+                </button>
+              </div>
+            `,
+          )
+          .join("");
+        cartTotal.textContent = "Total: Rs." + r.total;
+        checkoutBtn.style.display = "inline-block";
+      }
+      async function removeItem(id) {
+        const r = await apiPost("api/cart_remove.php", { cart_id: id });
+        setMessage("cartMsg", r.message, r.success);
+        loadCart();
+      }
+      checkoutBtn.onclick = async () => {
+        const r = await apiPost("api/order_create.php", {});
+        setMessage("cartMsg", r.message, r.success);
+        loadCart();
+      };
+      loadCart();
+    </script>
+  </body>
+</html>
