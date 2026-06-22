@@ -28,44 +28,44 @@ A full-stack cosmetics e-commerce website developed using PHP, MySQL, HTML, CSS 
 ### Products
 
 ![Products](screenshots/products.png)
-![HomePage](screenshots/more-products.png)
+![Productsmore](screenshots/more-products.png)
 
 ### When You click a product - navigated to product details page
 
-![HomePage](screenshots/product-clicked.png)
+![ProductPage](screenshots/product-clicked.png)
 
 ### About Us 
 
-![HomePage](screenshots/about-us.png)
+![About us](screenshots/about-us.png)
 
 ### Customer Reviews & Privacy policy
 
-![HomePage](screenshots/customer-reviews-&-privacy-policy.png)
+![Customer reviews and privacy policy](screenshots/customer-reviews-&-privacy-policy.png)
 
 ### Terms and conditions & Footer page including contact information
 
-![HomePage](screenshots/terms-and-conditions-&-footer-with-contact-methods.png)
+![Terms and footer page](screenshots/terms-and-conditions-&-footer-with-contact-methods.png)
 
 ### Profile with Order Tracking Details
 
-![HomePage](screenshots/profile-with-order-tracking.png)
+![profile and order tracking](screenshots/profile-with-order-tracking.png)
 
 ### Login page
 
-![HomePage](screenshots/login-page.png)
+![Login](screenshots/login-page.png)
 
 ### Registration page
 
-![HomePage](screenshots/register-page.png)
+![Registration](screenshots/register-page.png)
 
 
 ### Shopping Cart
 
-![HomePage](screenshots/cart-page.png)
+![ShoppingCart](screenshots/cart-page.png)
 
 ### Admin Dashboard
 
-![HomePage](screenshots/admin-panel.png)
+![AdminPanel](screenshots/admin-panel.png)
 
 
 ## Installation
